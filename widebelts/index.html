@@ -228,7 +228,7 @@ header .pill{justify-self:end;min-height:38px;font-size:14px;padding:0 18px}
 .team i{display:block;width:28px;height:4px;border-radius:2px;background:var(--amb);margin:0 auto}
 </style>
 <section class="sec"><div class="w">
-<div class="hd"><h2>Engineered by</h2><p>One FRC team who should have known better.</p></div>
+<div class="hd"><h2>Engineered by</h2><p>One student on FRC Team 86 who should have known better.</p></div>
 <div class="teams" id="teams"></div>
 </div></section>
 
@@ -251,7 +251,7 @@ footer a:hover{color:#fff}
 </div></section>
 <footer><div class="w">
 <b>WideBelts</b>
-<div>Designed and over-specified by FRC Team 86.</div>
+<div>Designed and over-specified by a student on FRC Team 86.</div>
 <nav><a href="#">Privacy Policy</a><a href="#">Terms of Wideness</a><a href="#">Careers (must own a tape measure)</a><a href="#">Contact</a></nav>
 <div>© 2026 WideBelts. All widths reserved.</div>
 </div></footer>
@@ -394,7 +394,7 @@ $('comp').innerHTML=C.map(c=>`<div class="ct ${c[0]?'y':'n'}"><i>${c[0]?ck:xx}</
 const F=[['Will it fit in my robot?','No. Next question.'],['Is it legal for competition?','We have chosen not to ask. Ignorance is a strategy.'],['Can I cut it down to 9 mm?','We don\'t talk about that here. Please leave.'],['How much does the Ultra weigh?','Enough. Plan your ballast accordingly.'],['Do you ship internationally?','Yes, by cargo ship. Each belt takes up most of a container.'],['What\'s your return policy?','If it skips, we\'ll send you a wider one.']];
 $('faqs').innerHTML=F.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-$('teams').innerHTML=['86'].map(n=>`<div class="team"><small>FRC Team</small><b>${n}</b><i></i></div>`).join('');
+$('teams').innerHTML=['86'].map(n=>`<div class="team"><small>A student on FRC Team</small><b>${n}</b><i></i></div>`).join('');
 
 /* ---------- width finder ---------- */
 const room=$('room');
