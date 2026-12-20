@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WideBelts</title>
+<meta name="claude:search" content="A joke FRC robotics storefront for absurdly wide timing belts, in a clean minimal product-launch style with big centered headlines, shaded 3D renders of belts, toothed aluminum pulleys and a bearing idler, and yellow accents. Visitors browse belts and accessories that sell out just as they click, try a width finder that always recommends something too wide, read a four-step install guide, a compatibility grid and FAQ, and find a 9 mm clearance belt that falls through the cart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--alt:#f5f5f7;--ink:#111214;--soft:#6e6e73;--line:#e4e4e7;--amb:#f5b000;--ambs:#fff4d1;--ok:#1d7a45;--no:#c4302b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,54px)}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.sec{padding-block:clamp(84px,11vw,136px)}
+.alt{background:var(--alt)}
+.hd{text-align:center;margin-bottom:60px}
+.hd p{color:var(--soft);font-size:19px;margin:14px auto 0;max-width:34em}
+a{color:inherit;text-decoration:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.pill:hover{transform:scale(1.03)}
+.pill.amb{background:var(--amb);color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pill.lg{min-height:52px;padding:0 30px;font-size:16px}
+.pill:disabled{background:#e8e8ea;color:#9a9aa0;cursor:default;transform:none}
+.pill.busy{cursor:progress;transform:none}
+.pill.busy::before{content:'';width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:9px 16px}
+.bar b{color:var(--amb);font-weight:600}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-color:var(--line)}
+header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-stretch:125%;font-size:19px}
+.logo svg{width:30px;height:18px}
+nav{display:flex;gap:30px;font-size:15px;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+header .pill{justify-self:end;min-height:38px;font-size:14px;padding:0 18px}
+@media(max-width:860px){nav{display:none}header .w{grid-template-columns:1fr auto}}
+</style>
+<div class="bar">Restocked 4 minutes ago. <b>Sold out 4 minutes ago.</b></div>
+<header id="hdr"><div class="w">
+<a class="logo" href="#top"><svg viewBox="0 0 30 18" aria-hidden="true"><rect x="1" y="1" width="28" height="16" rx="8" fill="#111214"/><rect x="5" y="5" width="20" height="8" rx="4" fill="#fff"/><circle cx="9" cy="9" r="2.4" fill="#f5b000"/><circle cx="21" cy="9" r="2.4" fill="#f5b000"/></svg>WideBelts</a>
+<nav><a href="#lineup">Belts</a><a href="#acc">Accessories</a><a href="#finder">Width finder</a><a href="#clearance">Clearance</a><a href="#faq">FAQ</a></nav>
+<a class="pill amb" href="#lineup">Order Now</a>
+</div></header>
+
+<style>
+.hero{text-align:center;padding-block:clamp(72px,10vw,120px) clamp(56px,7vw,80px)}
+.hero h1{font-size:clamp(58px,11vw,132px);letter-spacing:-.035em}
+.hero>.w>p{color:var(--soft);font-size:clamp(18px,2vw,22px);max-width:27em;margin:22px auto 0}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.art{margin:64px auto 0}
+.art svg{width:100%;height:auto;display:block}
+.art.dsk{max-width:1040px}
+.art.mob{display:none}
+@media(max-width:700px){.art.dsk{display:none}.art.mob{display:block}}
+.fine{color:var(--soft);font-size:15px;margin-top:22px}
+.seen{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.seen .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 44px;padding-block:26px;color:#8e8e93}
+.seen span{font-size:13px;color:var(--soft)}
+.seen b{font-size:17px;font-weight:700;color:#a1a1a6}
+</style>
+<section class="hero" id="top"><div class="w">
+<h1>Wide. Belts.</h1>
+<p>The timing belt for teams who measured their gearbox and decided the gearbox was wrong.</p>
+<div class="acts"><a class="pill amb lg" href="#lineup">Shop belts</a><a class="pill ghost lg" href="#finder">Find your width</a></div>
+<div class="art dsk" id="heroA"></div>
+<div class="art mob" id="heroB"></div>
+<p class="fine">Available in 25, 50 and 100 mm. Not available in 9 mm, on principle.</p>
+</div></section>
+<div class="seen"><div class="w"><span>As seen in</span><b style="font-style:italic">Your scouting notes</b><b style="font-stretch:125%">An inspector's nightmares</b><b style="letter-spacing:.14em;font-weight:600">THE PIT NEXT DOOR</b><b style="font-family:Georgia,serif;font-weight:400">A 400-reply forum thread</b></div></div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:stretch}
+.card{background:#fff;border-radius:24px;padding:40px 30px 30px;position:relative;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .3s}
+.card.hl{box-shadow:0 0 0 3px var(--amb),0 20px 50px rgba(245,176,0,.25)}
+.white .card{background:var(--alt);box-shadow:none}
+.white .card.hl{box-shadow:0 0 0 3px var(--amb)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--amb);color:var(--ink);font-size:12px;font-weight:700;padding:5px 13px;border-radius:99px;white-space:nowrap}
+.badge.dk{background:var(--ink);color:#fff}
+.card .img{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:2.15;margin-bottom:30px}
+.card .img svg{width:100%;height:auto;max-height:100%}
+.card .img.tall{aspect-ratio:auto;height:230px}
+.card .img.tall svg{width:auto;height:100%}
+.card h3{font-size:24px;font-stretch:112%;text-align:center}
+.card .tl{color:var(--soft);font-size:16px;margin:8px auto 22px;text-align:center;max-width:21em}
+.rows{margin:0 0 24px;font-size:15px}
+.rows div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.rows dt{color:var(--soft);white-space:nowrap}
+.rows dd{margin:0;font-weight:600;text-align:right}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-size:24px;font-weight:700}
+.stock{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ok)}
+.stock::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.stock.out{color:var(--no)}
+</style>
+<section class="sec alt" id="lineup"><div class="w">
+<div class="hd"><h2>The Lineup</h2><p>Three widths. All of them too many.</p></div>
+<div class="cards" id="belts"></div>
+</div></section>
+
+<style>
+.fnd{background:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);max-width:900px;margin:0 auto;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 16px}
+.ctl label{font-weight:600}
+.ctl output{font-size:34px;font-weight:800;font-stretch:125%;letter-spacing:-.02em}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--amb);height:32px;cursor:pointer}
+.viz{margin:26px 0;background:var(--alt);border-radius:18px;padding:12px}
+.viz svg{width:100%;height:auto;display:block}
+.res{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.res small{display:block;font-size:14px;color:var(--soft)}
+.res b{display:block;font-size:26px;font-stretch:112%;font-weight:800;margin:2px 0}
+.res span{color:var(--soft)}
+.res em{font-style:normal;font-weight:700;color:var(--ink)}
+</style>
+<section class="sec" id="finder"><div class="w">
+<div class="hd"><h2>Find your width.</h2><p>Tell us how much room you have. We'll recommend something that doesn't fit.</p></div>
+<div class="fnd">
+<div class="ctl"><label for="room">Space available in your gearbox</label><output id="roomOut" for="room">30 mm</output><input type="range" id="room" min="0" max="150" step="1" value="30"></div>
+<div class="viz" id="viz"></div>
+<div class="res"><div><small>We recommend</small><b id="recN">WideBelt Max</b><span id="recD"></span></div><button class="pill" id="showRec" type="button">Show me</button></div>
+</div>
+</div></section>
+
+<section class="sec alt white-none" id="acc"><div class="w">
+<div class="hd"><h2>Accessories</h2><p>A wide belt needs wide friends. Machined aluminum, ½" hex, deeply committed.</p></div>
+<div class="cards" id="accs"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:s}
+.step{position:relative}
+.step .ic{background:var(--alt);border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;margin-bottom:22px}
+.step .ic svg{width:42%;height:auto;fill:none;stroke:#111214;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.step .n{position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:50%;background:var(--amb);display:grid;place-items:center;font-weight:800;font-size:15px}
+.step h3{font-size:20px;font-stretch:112%;margin-bottom:8px}
+.step p{color:var(--soft);margin:0;font-size:16px}
+</style>
+<section class="sec" id="install"><div class="w">
+<div class="hd"><h2>Installation, in four steps.</h2><p>Our complete installation guide. It's one page, and you're looking at it.</p></div>
+<div class="steps">
+<div class="step"><span class="n">1</span><div class="ic"><svg viewBox="0 0 64 64"><rect x="8" y="24" width="32" height="30" rx="4"/><circle cx="24" cy="39" r="7" fill="#f5b000"/><path d="M38 20 52 8M44 8h8v8"/></svg></div><h3>Remove your gearbox.</h3><p>You weren't using all of it anyway.</p></div>
+<div class="step"><span class="n">2</span><div class="ic"><svg viewBox="0 0 64 64"><rect x="4" y="26" width="24" height="26" rx="4"/><rect x="36" y="26" width="24" height="26" rx="4" stroke-dasharray="4 4"/><path d="M46 20 58 8M52 8h6v6"/></svg></div><h3>Remove the one next to it.</h3><p>It knew what it signed up for.</p></div>
+<div class="step"><span class="n">3</span><div class="ic"><svg viewBox="0 0 64 64"><path d="M8 14v36M56 14v36M32 32H16M16 32l6-6M16 32l6 6M32 32h16M48 32l-6-6M48 32l-6 6"/></svg></div><h3>Make room.</h3><p>Move the electronics. Then the battery. Then the drive team.</p></div>
+<div class="step"><span class="n">4</span><div class="ic"><svg viewBox="0 0 64 64"><rect x="6" y="24" width="52" height="22" rx="11"/><circle cx="17" cy="35" r="5" fill="#f5b000"/><circle cx="47" cy="35" r="5" fill="#f5b000"/><path d="M32 8v8M18 12l4 5M46 12l-4 5"/></svg></div><h3>Install. Stand back.</h3><p>Admire it. Do not turn the robot on yet.</p></div>
+</div>
+</div></section>
+
+<style>
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.ct{background:#fff;border-radius:20px;padding:22px 22px;display:flex;align-items:center;gap:16px}
+.ct i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}
+.ct i svg{width:18px;height:18px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ct.y i{background:var(--amb)}.ct.y i svg{stroke:#111214}
+.ct.n i{background:#ececef}.ct.n i svg{stroke:#9a9aa0}
+.ct b{display:block;font-size:17px;font-weight:700}
+.ct span{font-size:14px;color:var(--soft)}
+</style>
+<section class="sec alt" id="compat"><div class="w">
+<div class="hd"><h2>Compatibility.</h2><p>We tested WideBelts with everything we could find. Results were mixed.</p></div>
+<div class="comp" id="comp"></div>
+</div></section>
+
+<style>
+.faq{max-width:780px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font-size:20px;font-weight:700;font-stretch:108%}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'';flex:none;width:30px;height:30px;border-radius:50%;background:var(--alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v10M5 10h10' stroke='%23111214' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s,background-color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--amb)}
+.faq p{margin:-8px 4px 24px;color:var(--soft);font-size:17px;max-width:40em}
+</style>
+<section class="sec" id="faq"><div class="w">
+<div class="hd"><h2>Questions, answered.</h2><p>Mostly with "no."</p></div>
+<div class="faq" id="faqs"></div>
+</div></section>
+
+<style>
+.clr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;border-radius:28px;overflow:hidden;max-width:1000px;margin:0 auto}
+.clr .img{background:linear-gradient(#fafafb,#f0f0f2);display:flex;align-items:center;justify-content:center;padding:48px 40px 60px;min-height:340px;position:relative}
+.clr .img>div{width:100%}
+.clr .img svg{width:100%;height:auto;display:block}
+.clr .img small{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--soft);font-size:13px}
+.clr .tx{padding:48px 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.tag{background:var(--no);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px}
+.clr h3{font-size:30px;margin:18px 0 10px}
+.clr p{color:var(--soft);margin:0 0 22px}
+.clr .pr{display:flex;align-items:baseline;gap:12px;margin-bottom:26px}
+.clr .pr b{font-size:34px;font-weight:800;font-stretch:112%}
+.clr .pr s{color:var(--soft);font-size:18px}
+.clr .pr em{font-style:normal;color:var(--no);font-weight:700;font-size:15px}
+.clr .pill{min-width:230px}
+.clr .pill.ok{background:var(--ok);color:#fff}
+@media(max-width:820px){.clr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec alt" id="clearance"><div class="w">
+<div class="hd"><h2>Clearance</h2><p>We found a box of these behind the bandsaw. We'd like them gone.</p></div>
+<div class="clr">
+<div class="img"><div id="skinArt"></div><small>Shown at actual size relative to our standards.</small></div>
+<div class="tx">
+<span class="tag">Clearance</span>
+<h3>Standard 9 mm HTD Belt</h3>
+<p>The belt that started all of this, mostly by skipping. Fits in every gearbox ever made, which is exactly the problem.</p>
+<div class="pr" id="skinPr"><b>$4.99</b><s>$12.99</s><em>62% off</em></div>
+<button class="pill" id="skinBtn" type="button">Add to Cart</button>
+</div>
+</div>
+</div></section>
+
+<style>
+.teams{display:grid;grid-template-columns:minmax(0,320px);justify-content:center;gap:20px}
+.team{background:var(--alt);border-radius:24px;padding:36px 24px 30px;text-align:center}
+.team small{display:block;font-size:13px;color:var(--soft)}
+.team b{display:block;font-size:56px;font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:1.1;margin:4px 0 14px}
+.team i{display:block;width:28px;height:4px;border-radius:2px;background:var(--amb);margin:0 auto}
+</style>
+<section class="sec"><div class="w">
+<div class="hd"><h2>Engineered by</h2><p>One FRC team who should have known better.</p></div>
+<div class="teams" id="teams"></div>
+</div></section>
+
+<style>
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta h2{font-size:clamp(46px,8vw,96px);letter-spacing:-.03em}
+.cta p{color:#a1a1a6;font-size:19px;max-width:28em;margin:20px auto 34px}
+.cta small{display:block;color:#8e8e93;font-size:14px;margin-top:20px}
+footer{background:var(--ink);color:#8e8e93;padding-block:0 44px;text-align:center;font-size:14px}
+footer .w{border-top:1px solid #2a2b2e;padding-top:40px}
+footer b{display:block;color:#fff;font-stretch:125%;font-size:17px;margin-bottom:6px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin:20px 0;color:#a1a1a6}
+footer a:hover{color:#fff}
+</style>
+<section class="sec cta"><div class="w">
+<h2>Make room.</h2>
+<p>Your robot has space for a wider belt. It just doesn't know it yet.</p>
+<a class="pill amb lg" href="#lineup">Order Now</a>
+<small>Ships in 2–4 weeks on a pallet. Each belt hand-measured for wideness.</small>
+</div></section>
+<footer><div class="w">
+<b>WideBelts</b>
+<div>Designed and over-specified by FRC Team 86.</div>
+<nav><a href="#">Privacy Policy</a><a href="#">Terms of Wideness</a><a href="#">Careers (must own a tape measure)</a><a href="#">Contact</a></nav>
+<div>© 2026 WideBelts. All widths reserved.</div>
+</div></footer>
+
+<style>
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:16px 22px 16px 46px;border-radius:18px;width:min(420px,calc(100% - 32px));box-shadow:0 18px 40px rgba(0,0,0,.25);transition:.3s;z-index:30;font-size:15px}
+.toast::before{content:'';position:absolute;left:20px;top:21px;width:12px;height:12px;border-radius:50%;background:var(--amb)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;font-size:16px;margin-bottom:2px}
+.toast span{color:#c7c7cc}
+.modal{position:fixed;inset:0;background:rgba(17,18,20,.45);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.dlg{background:#fff;border-radius:28px;max-width:430px;width:100%;padding:36px 32px 30px;text-align:center;transform:scale(.96);transition:transform .25s}
+.modal.on .dlg{transform:none}
+.dlg svg{width:180px;height:auto;margin:0 auto 14px;display:block}
+.dlg h3{font-size:26px;margin-bottom:12px}
+.dlg p{color:var(--soft);margin:0 0 26px;font-size:17px}
+.dlg .acts{flex-direction:column;margin:0;gap:10px}
+.drop{animation:drop 1.6s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes drop{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translateY(118px);opacity:0}}
+</style>
+<div class="toast" id="toast" role="status"><b id="t1"></b><span id="t2"></span></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="dlg">
+<svg viewBox="0 0 180 140" aria-hidden="true">
+<g class="drop"><rect x="80" y="8" width="26" height="4" rx="2" fill="#111214"/></g>
+<path d="M22 30h18l14 62h86l16-46H48" fill="none" stroke="#111214" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke="#111214" stroke-width="2.5" opacity=".35"><line x1="62" y1="46" x2="66" y2="92"/><line x1="86" y1="46" x2="88" y2="92"/><line x1="110" y1="46" x2="110" y2="92"/><line x1="134" y1="46" x2="132" y2="92"/></g>
+<circle cx="72" cy="112" r="8" fill="#f5b000" stroke="#111214" stroke-width="3"/><circle cx="128" cy="112" r="8" fill="#f5b000" stroke="#111214" stroke-width="3"/>
+</svg>
+<h3 id="mt">It fell through the cart.</h3>
+<p>Our cart has 25&nbsp;mm gaps. Your belt is 9&nbsp;mm.</p>
+<div class="acts"><button class="pill" id="take" type="button">I'll grab it from the pit</button><button class="pill ghost" id="upg" type="button">Upgrade me to 25 mm</button></div>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- tiny 3D shading engine (orthographic, 23.6° elevation) ---------- */
+const K=.40,SV=.917,f2=n=>Math.round(n*100)/100;
+const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+const RAMP={
+ alu:{lo:[86,90,97],hi:[250,251,252],st:[[0,.40],[.18,.62],[.30,.95],[.40,.72],[.52,.58],[.61,.28],[.71,1],[.79,.82],[.90,.52],[1,.24]]},
+ steel:{lo:[64,68,74],hi:[252,252,253],st:[[0,.30],[.28,.96],[.42,.55],[.58,.18],[.70,1],[.84,.55],[1,.18]]},
+ rub:{lo:[16,17,19],hi:[92,96,102],st:[[0,.16],[.28,.50],[.50,.44],[.68,.78],[.82,.52],[1,.12]]},
+ rubIn:{lo:[14,15,17],hi:[96,100,106],st:[[0,.28],[.38,.46],[.5,.66],[.62,.50],[1,.22]]},
+ oxide:{lo:[14,15,17],hi:[150,154,160],st:[[0,.18],[.3,.66],[.5,.28],[.7,.95],[.85,.36],[1,.12]]}
+};
+const ramp=(m,phi)=>{const t=Math.min(1,Math.max(0,phi/Math.PI)),s=m.st;let i=1;while(i<s.length-1&&s[i][0]<t)i++;const[t0,v0]=s[i-1],[t1,v1]=s[i];let u=(t-t0)/((t1-t0)||1);u=u*u*(3-2*u);const v=v0+(v1-v0)*u;return'rgb('+m.lo.map((l,j)=>Math.round(l+(m.hi[j]-l)*v)).join(',')+')'};
+let uid=0;
+function scene(sw){const S={sw,els:[],defs:[],x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};
+ S.ext=(x,y)=>{if(x<S.x0)S.x0=x;if(x>S.x1)S.x1=x;if(y<S.y0)S.y0=y;if(y>S.y1)S.y1=y};
+ S.P=(X,Y,Z)=>{const x=f2(X),y=f2(Y*K-Z*SV);S.ext(x,y);return[x,y]};
+ S.add=s=>S.els.push(s);S.def=s=>S.defs.push(s);S.id=()=>'q'+(uid++);
+ S.pts=(c,cx,cy,z)=>c.map(p=>S.P(cx+p.x,cy+p.y,z).join(',')).join(' ');
+ S.ell=(X,Y,Z,r,at)=>{const[x,y]=S.P(X,Y,Z);S.ext(x-r,y-r*K);S.ext(x+r,y+r*K);return`<ellipse cx="${x}" cy="${y}" rx="${f2(r)}" ry="${f2(r*K)}" ${at}/>`};
+ S.shadow=(X,Y,rx,ry,o)=>{const g=S.id();S.def(`<radialGradient id="${g}"><stop offset="0" stop-color="#000" stop-opacity="${o}"/><stop offset=".5" stop-color="#000" stop-opacity="${o*.5}"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`);const[x,y]=S.P(X,Y,0);S.ext(x-rx,y-ry*K);S.ext(x+rx,y+ry*K);S.add(`<ellipse cx="${x}" cy="${y}" rx="${f2(rx)}" ry="${f2(ry*K)}" fill="url(#${g})"/>`)};
+ S.svg=pad=>`<svg viewBox="${f2(S.x0-pad)} ${f2(S.y0-pad)} ${f2(S.x1-S.x0+2*pad)} ${f2(S.y1-S.y0+2*pad)}" aria-hidden="true"><defs>${S.defs.join('')}</defs>${S.els.join('')}</svg>`;
+ return S}
+const circle=(r,n=96)=>[...Array(n)].map((_,i)=>{const t=2*Math.PI*i/n;return{x:r*Math.cos(t),y:r*Math.sin(t),nx:Math.cos(t),ny:Math.sin(t)}});
+function withNormals(p,open){const n=p.length;for(let i=0;i<n;i++){const a=p[open?Math.max(0,i-1):(i-1+n)%n],b=p[open?Math.min(n-1,i+1):(i+1)%n];const v=nrm([b.y-a.y,-(b.x-a.x),0]);p[i].nx=v[0];p[i].ny=v[1]}return p}
+function toothed(N,Ro,dep,sp=14){const p=[],T=N*sp;for(let i=0;i<T;i++){const t=2*Math.PI*i/T,ph=(i%sp)/sp,u=(ph-.5)/.3,g=Math.abs(u)<1?Math.pow(1-u*u,.55):0,r=Ro-dep*g;p.push({x:r*Math.cos(t),y:r*Math.sin(t)})}return withNormals(p)}
+function stadium(a,r,n=48){const p=[];for(let i=0;i<=n;i++){const t=-Math.PI/2+Math.PI*i/n;p.push({x:a+r*Math.cos(t),y:r*Math.sin(t),nx:Math.cos(t),ny:Math.sin(t)})}for(let i=0;i<=n;i++){const t=Math.PI/2+Math.PI*i/n;p.push({x:-a+r*Math.cos(t),y:r*Math.sin(t),nx:Math.cos(t),ny:Math.sin(t)})}return p}
+function rrect(w,h,r,n=14){const p=[],cx=w/2-r,cy=h/2-r,C=[[cx,-cy,-Math.PI/2],[cx,cy,0],[-cx,cy,Math.PI/2],[-cx,-cy,Math.PI]];for(const[x0,y0,t0]of C)for(let i=0;i<=n;i++){const t=t0+Math.PI/2*i/n;p.push({x:x0+r*Math.cos(t),y:y0+r*Math.sin(t),nx:Math.cos(t),ny:Math.sin(t)})}return p}
+function backRun(a,Ri,dep=1.9,pitch=5,sp=12){const p=[],n=Math.round(2*a/pitch)*sp;for(let i=0;i<=n;i++){const x=-a+2*a*i/n,ph=(((x+a)%pitch)+pitch)%pitch/pitch,u=(ph-.5)/.33,b=Math.abs(u)<1?Math.pow(1-u*u,.5):0;p.push({x,y:-(Ri+dep)+dep*b})}for(let i=0;i<p.length;i++){const a2=p[Math.max(0,i-1)],b2=p[Math.min(p.length-1,i+1)],v=nrm([-(b2.y-a2.y),b2.x-a2.x,0]);p[i].nx=v[0];p[i].ny=v[1]}p.open=1;return p}
+function band(S,c,z0,z1,m,cx=0,cy=0,cull=true){const q=[],n=c.length,last=c.open?n-1:n;for(let i=0;i<last;i++){const a=c[i],b=c[(i+1)%n],nx=(a.nx+b.nx)/2,ny=(a.ny+b.ny)/2;if(cull&&ny<-.04)continue;const col=ramp(RAMP[m],Math.atan2(Math.max(0,ny),nx));const p=[S.P(cx+a.x,cy+a.y,z1),S.P(cx+b.x,cy+b.y,z1),S.P(cx+b.x,cy+b.y,z0),S.P(cx+a.x,cy+a.y,z0)];q.push([(a.y+b.y)/2,`<polygon points="${p.join(' ')}" fill="${col}" stroke="${col}" stroke-width="${S.sw}" stroke-linejoin="round"/>`])}q.sort((u,v)=>u[0]-v[0]);S.add(q.map(x=>x[1]).join(''))}
+function aoCyl(S,X,Y,r,z0,z1,top,bot,tf,bf){const g=S.id(),c=circle(r,64).filter(p=>p.y>=-1e-6),up=c.map(p=>S.P(X+p.x,Y+p.y,z1)),dn=c.slice().reverse().map(p=>S.P(X+p.x,Y+p.y,z0)),ya=S.P(X,Y+r,z1)[1],yb=S.P(X,Y+r,z0)[1];S.def(`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="${ya}" x2="0" y2="${yb}"><stop offset="0" stop-color="#000" stop-opacity="${top}"/><stop offset="${f2(Math.min(.45,tf))}" stop-color="#000" stop-opacity="0"/><stop offset="${f2(Math.max(.55,1-bf))}" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${bot}"/></linearGradient>`);S.add(`<polygon points="${up.concat(dn).join(' ')}" fill="url(#${g})"/>`)}
+function aluTop(S,X,Y,Z,r,o={}){const g=S.id(),st=S.id(),rings=o.rings??8,streak=o.streak??1;S.def(`<radialGradient id="${g}" cx=".36" cy=".28" r=".95"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".55" stop-color="#e1e3e6"/><stop offset="1" stop-color="#b9bdc3"/></radialGradient><linearGradient id="${st}" x1="0" y1="0" x2="1" y2="1"><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".46" stop-color="#fff" stop-opacity=".9"/><stop offset=".54" stop-color="#fff" stop-opacity=".9"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>`);let s=S.ell(X,Y,Z,r,`fill="url(#${g})"`);for(let i=1;i<=rings;i++){const rr=r*(1-i/(rings+1.6));s+=S.ell(X,Y,Z,rr,`fill="none" stroke="${i%2?'#ffffff':'#8a8f96'}" stroke-opacity="${i%2?.55:.16}" stroke-width="${f2(S.sw*.7)}"`)}if(streak)s+=S.ell(X,Y,Z,r,`fill="url(#${st})" opacity=".5"`);s+=S.ell(X,Y,Z,r,`fill="none" stroke="#868b92" stroke-width="${f2(S.sw*1.1)}"`);s+=S.ell(X,Y,Z+S.sw*.4,r-S.sw*1.4,`fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="${f2(S.sw*1.2)}"`);S.add(s)}
+function hexBore(S,X,Y,Z,af,dep){const rc=af/Math.sqrt(3),h=z=>[0,1,2,3,4,5].map(i=>{const t=i*Math.PI/3;return S.P(X+rc*Math.cos(t),Y+rc*Math.sin(t),z)}),t=h(Z),b=h(Z-dep),c=S.id(),g=S.id();S.def(`<clipPath id="${c}"><polygon points="${t.join(' ')}"/></clipPath><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3b7bd"/><stop offset="1" stop-color="#43464b"/></linearGradient>`);S.add(`<polygon points="${t.join(' ')}" fill="url(#${g})"/><polygon points="${b.join(' ')}" fill="#0c0d0f" clip-path="url(#${c})"/><polygon points="${t.join(' ')}" fill="none" stroke="#6b7077" stroke-width="${f2(S.sw*.9)}"/>`)}
+function setScrew(S,X,Y,r,z,th,rs){const px=X+r*Math.cos(th),py=Y+r*Math.sin(th),[x,y]=S.P(px,py,z),sx=Math.abs(Math.sin(th));S.add(`<ellipse cx="${x}" cy="${y}" rx="${f2(rs*sx)}" ry="${f2(rs*SV)}" fill="#17181b"/><ellipse cx="${x}" cy="${f2(y+rs*.18)}" rx="${f2(rs*.5*sx)}" ry="${f2(rs*.46*SV)}" fill="#33363b"/><ellipse cx="${x}" cy="${y}" rx="${f2(rs*sx)}" ry="${f2(rs*SV)}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="${f2(S.sw*.6)}" stroke-dasharray="0 ${f2(rs*1.6)} ${f2(rs*2.6)} 99"/>`)}
+function pulleyArt(N){const S=scene(.2),pd=N*5/Math.PI,Ro=pd/2-.38,dep=2.05,Rf=Ro+3.2,ft=1.6,face=100,hr=Math.max(10.8,Ro*.46),hh=8,zb=ft,zt=ft+face,zf=zt+ft,zh=zf+hh;
+ S.shadow(Rf*.25,-Rf*.15,Rf*1.7,Rf*1.7,.26);S.shadow(Rf*.05,0,Rf*1.12,Rf*1.12,.38);
+ band(S,circle(Rf,120),0,ft,'alu');aluTop(S,0,0,ft,Rf,{rings:0,streak:0});
+ band(S,toothed(N,Ro,dep,N>24?12:16),zb,zt,'alu');aoCyl(S,0,0,Ro-dep,zb,zt,.42,.3,5/face,7/face);
+ band(S,circle(Rf,120),zt,zf,'alu');aluTop(S,0,0,zf,Rf,{rings:Math.round(Rf/2.2)});
+ band(S,circle(hr,80),zf,zh,'alu');aoCyl(S,0,0,hr,zf,zh,0,.35,0,.45);aluTop(S,0,0,zh,hr,{rings:3});
+ setScrew(S,0,0,hr,zf+hh*.5,1.9,2.1);hexBore(S,0,0,zh,12.7,hh+22);return S.svg(3)}
+function idlerArt(){const S=scene(.22),R=15,Rf=19,ft=1.5,pt=6.35,face=100,zb=pt+ft,zt=zb+face,zf=zt+ft;
+ S.shadow(14,-10,100,46,.28);
+ const pl=rrect(150,50,10);band(S,pl,0,pt,'alu');const pg=S.id();S.def(`<linearGradient id="${pg}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset=".5" stop-color="#e2e4e7"/><stop offset="1" stop-color="#c6cad0"/></linearGradient>`);
+ S.add(`<polygon points="${S.pts(pl,0,0,pt)}" fill="url(#${pg})" stroke="#8d9299" stroke-width="${f2(S.sw*1.1)}"/>`);
+ S.add(`<polyline points="${S.pts(pl.filter(p=>p.ny>.2||Math.abs(p.ny)<=.2&&p.y>0),0,0,pt+.05)}" fill="none" stroke="#fff" stroke-width="${f2(S.sw*1.3)}" stroke-opacity=".9"/>`);
+ for(const s of[-1,1]){const X=s*52,sl=rrect(32,9.5,4.75,10),c=S.id(),wg=S.id(),top=S.pts(sl,X,0,pt);S.def(`<clipPath id="${c}"><polygon points="${top}"/></clipPath><linearGradient id="${wg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5a9b0"/><stop offset="1" stop-color="#3b3e43"/></linearGradient>`);S.add(`<polygon points="${top}" fill="url(#${wg})"/><polygon points="${S.pts(sl,X,0,0)}" fill="#0d0e10" clip-path="url(#${c})"/>`);
+  const sx=X-s*5,dg=S.id();S.def(`<radialGradient id="${dg}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9a9ea5"/><stop offset=".35" stop-color="#3a3d42"/><stop offset="1" stop-color="#121315"/></radialGradient>`);S.add(S.ell(sx,0,pt+.3,7.2,'fill="#c9ccd1" stroke="#8a8f96" stroke-width=".25"')+S.ell(sx,0,pt+.9,5.6,`fill="url(#${dg})"`));const[hx,hy]=S.P(sx,0,pt+2);S.add(`<polygon points="${[0,1,2,3,4,5].map(i=>{const t=i*Math.PI/3;return f2(hx+1.7*Math.cos(t))+','+f2(hy+1.7*K*Math.sin(t)-.6)}).join(' ')}" fill="#050506"/>`)}
+ band(S,circle(Rf,120),pt,zb,'alu');aluTop(S,0,0,zb,Rf,{rings:0,streak:0});
+ band(S,circle(R,120),zb,zt,'alu');aoCyl(S,0,0,R,zb,zt,.4,.32,5/face,6/face);
+ band(S,circle(Rf,120),zt,zf,'alu');aluTop(S,0,0,zf,Rf,{rings:3,streak:1});
+ const sg=S.id(),og=S.id();S.def(`<radialGradient id="${sg}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#cfd3d9"/><stop offset="1" stop-color="#8f959d"/></radialGradient><radialGradient id="${og}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#6d7178"/><stop offset=".5" stop-color="#26282c"/><stop offset="1" stop-color="#0f1012"/></radialGradient>`);
+ S.add(S.ell(0,0,zf,11.2,`fill="url(#${sg})" stroke="#7d828a" stroke-width="${f2(S.sw)}"`)+S.ell(0,0,zf,9.4,'fill="#1b1c1f"')+S.ell(0,0,zf,8.6,'fill="none" stroke="#3a3d42" stroke-width=".5"')+S.ell(0,0,zf,6,`fill="url(#${sg})" stroke="#7d828a" stroke-width="${f2(S.sw)}"`));
+ band(S,circle(7,64),zf,zf+1,'steel');S.add(S.ell(0,0,zf+1,7,`fill="url(#${sg})" stroke="#8a8f96" stroke-width="${f2(S.sw*.8)}"`));
+ band(S,circle(4.8,64),zf+1,zf+7.3,'oxide');S.add(S.ell(0,0,zf+7.3,4.8,`fill="url(#${og})"`)+S.ell(0,0,zf+7.35,4.4,'fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".35"'));hexBore(S,0,0,zf+7.3,3.97,3);
+ return S.svg(3)}
+function beltArt(W,o={}){const a=o.a||92,Rp=o.R||28,Ri=Rp,Ro=Rp+3.4,Rf=Ro+2.6,ft=1.3,fl=ft,zt=fl+W,S=scene(o.sw||.42),hr=Math.max(11.6,Rp*.42),hh=5,Np=Math.round(2*Math.PI*Rp/5);
+ S.shadow(10,-8,a+Rf+16,Rf+22,.3);
+ for(const s of[-1,1]){band(S,circle(Rf,90),0,fl,'alu',s*a);aluTop(S,s*a,0,fl,Rf,{rings:0,streak:0})}
+ const out=stadium(a,Ro,56);band(S,out,fl,zt,'rub');
+ const fr=out.filter(p=>p.ny>=-1e-6),up=fr.map(p=>S.P(p.x,p.y,zt)),dn=fr.slice().reverse().map(p=>S.P(p.x,p.y,fl)),og=S.id(),hg=S.id(),y1=S.P(0,Ro,zt)[1],y2=S.P(0,Ro,fl)[1];
+ S.def(`<linearGradient id="${og}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient><linearGradient id="${hg}" x1="0" x2="1"><stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".34" stop-color="#fff" stop-opacity=".07"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
+ S.add(`<polygon points="${up.concat(dn).join(' ')}" fill="url(#${og})"/><polygon points="${up.concat(dn).join(' ')}" fill="url(#${hg})"/><polyline points="${up.join(' ')}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="${f2(S.sw*1.2)}"/>`);
+ if(W*SV>12){const fs=Math.min(4.4,W*SV*.1),[tx,ty]=S.P(0,Ro,(fl+zt)/2);S.add(`<text x="${tx}" y="${f2(ty+fs*.35)}" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="${f2(fs)}" letter-spacing="${f2(fs*.3)}"><tspan fill="#f5b000">WIDEBELTS</tspan><tspan fill="#fff" fill-opacity=".42">  ·  1500-5M-${W}  ·  HTD</tspan></text>`)}
+ const inn=stadium(a,Ri+.8,56),ip=S.pts(inn,0,0,zt),ci=S.id(),dg=S.id(),yt=S.P(0,-Ri,zt)[1],yb=S.P(0,-(Ri+1.9),fl)[1],yf=yb+2*Ri*K,wb=(yb-yt)/(yf-yt);
+ S.def(`<clipPath id="${ci}"><polygon points="${ip}"/></clipPath><linearGradient id="${dg}" gradientUnits="userSpaceOnUse" x1="0" y1="${yt}" x2="0" y2="${f2(yf)}"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="${f2(wb*.5)}" stop-color="#000" stop-opacity=".45"/><stop offset="${f2(wb)}" stop-color="#000" stop-opacity=".85"/><stop offset="${f2(Math.min(.99,wb+.001))}" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>`);
+ S.add(`<g clip-path="url(#${ci})"><polygon points="${ip}" fill="#dcdde0"/>`);
+ band(S,backRun(a,Ri),fl,zt,'rubIn',0,0,false);
+ for(const s of[-1,1])band(S,toothed(Np,Rp-.2,1.9,8),fl,zt,'alu',s*a);
+ S.add(`<polygon points="${ip}" fill="url(#${dg})"/></g>`);
+ const op=S.pts(out,0,0,zt),tg=S.id();S.def(`<linearGradient id="${tg}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34373c"/><stop offset=".4" stop-color="#4a4d53"/><stop offset="1" stop-color="#2e3135"/></linearGradient>`);
+ S.add(`<path d="M${op.split(' ').join(' L')}Z M${ip.split(' ').join(' L')}Z" fill="url(#${tg})" fill-rule="evenodd" stroke="#232528" stroke-width="${f2(S.sw*.8)}"/><polygon points="${ip}" fill="none" stroke="#5d6167" stroke-opacity=".7" stroke-width="${f2(S.sw*.6)}"/>`);
+ for(const s of[-1,1]){const X=s*a;band(S,circle(Rf,90),zt,zt+ft,'alu',X);aluTop(S,X,0,zt+ft,Rf,{rings:Math.round(Rf/3)});band(S,circle(hr,64),zt+ft,zt+ft+hh,'alu',X);aoCyl(S,X,0,hr,zt+ft,zt+ft+hh,0,.35,0,.45);aluTop(S,X,0,zt+ft+hh,hr,{rings:3});hexBore(S,X,0,zt+ft+hh,12.7,hh+12);setScrew(S,X,0,hr,zt+ft+hh*.5,1.9,1.6)}
+ if(o.co){const co=(tx,ty,tz,X2,Y2,txt,an)=>{const[x,y]=S.P(tx,ty,tz);S.add(`<line x1="${x}" y1="${y}" x2="${X2}" y2="${Y2}" stroke="#b4b4b9" stroke-width=".45"/><circle cx="${x}" cy="${y}" r="1.6" fill="#f5b000" stroke="#111214" stroke-width=".6"/><text x="${X2+(an==='end'?-3:3)}" y="${f2(Y2+1.9)}" text-anchor="${an}" font-family="Archivo, Arial, sans-serif" font-size="5.6" font-weight="600" fill="#3a3a3e">${txt}</text>`);const tw=txt.length*5.6*.56;S.ext(an==='end'?X2-tw-4:X2,Y2-6);S.ext(an==='end'?X2:X2+tw+4,Y2+4)};
+  co(-62,(Ri+Ro)/2+.4,zt,-158,-112,'Fiberglass cords','end');
+  co(36,-Ri+.6,zt-14,158,-122,'Nylon teeth','start');
+  co(-50,Ro,30,-158,8,'Hand-measured','end');
+  const bx=a+Rf+11,[,ya]=S.P(bx,0,zt),[,yb]=S.P(bx,0,fl);S.add(`<g stroke="#f5b000" stroke-width="1.3" stroke-linecap="round"><line x1="${bx}" y1="${ya}" x2="${bx}" y2="${yb}"/><line x1="${bx-3}" y1="${ya}" x2="${bx+3}" y2="${ya}"/><line x1="${bx-3}" y1="${yb}" x2="${bx+3}" y2="${yb}"/></g><text x="${bx+6}" y="${f2((ya+yb)/2+2.4)}" font-family="Archivo, Arial, sans-serif" font-size="7" font-weight="800" fill="#111214">100 mm</text>`);S.ext(bx+36,ya)}
+ return S.svg(o.pad??4)}
+
+/* ---------- content ---------- */
+const B=[
+{id:'std',n:'WideBelt Standard',w:25,t:'The gateway belt. Noticeably wider, still mostly reasonable.',r:[['Face width','25 mm'],['Fits in','Most gearboxes, barely']],p:39.99},
+{id:'max',n:'WideBelt Max',w:50,t:'Our best seller, and the reason your CAD lead stopped talking to you.',r:[['Face width','50 mm'],['Fits in','Custom gearboxes and dreams']],p:79.99,b:'Best seller'},
+{id:'ultra',n:'WideBelt Ultra',w:100,t:'Wide enough to be a structural member. Please don\'t make it one.',r:[['Face width','100 mm'],['Fits in','Nothing yet']],p:159.99,b:'New',dk:1}
+];
+const A=[
+{id:'p18',n:'WidePulley 18T',t:'Machined from a single, very tall billet of aluminum.',r:[['Face width','100 mm'],['Bore','½" hex']],p:64.99,img:()=>pulleyArt(18),tall:1},
+{id:'p36',n:'WidePulley 36T',t:'Twice the teeth. Same unreasonable height.',r:[['Face width','100 mm'],['Bore','½" hex']],p:89.99,img:()=>pulleyArt(36),tall:1,b:'Popular'},
+{id:'idl',n:'WideTension Idler',t:'Keeps your belt taut. Also keeps doors open between matches.',r:[['Face width','100 mm'],['Bearings','1 (very tall)']],p:24.99,img:()=>idlerArt(),tall:1}
+];
+const card=x=>`<div class="card" data-card="${x.id}">${x.b?`<span class="badge${x.dk?' dk':''}">${x.b}</span>`:''}<div class="img${x.tall?' tall':''}">${x.img?x.img():beltArt(x.w)}</div><h3>${x.n}</h3><p class="tl">${x.t}</p><dl class="rows">${x.r.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl><div class="buy"><div><div class="price">$${x.p.toFixed(2)}</div><span class="stock" data-s="${x.id}">In stock</span></div><button class="pill" data-add="${x.id}" type="button">Add to Cart</button></div></div>`;
+$('belts').innerHTML=B.map(card).join('');
+$('accs').innerHTML=A.map(card).join('');
+$('heroA').innerHTML=beltArt(100,{a:100,R:30,co:1,sw:.5});
+$('heroB').innerHTML=beltArt(100,{a:100,R:30,sw:.5});
+$('skinArt').innerHTML=beltArt(9,{a:92,R:24});
+
+const ck='<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>',xx='<svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
+const C=[[0,'Your drivetrain','We measured. It did not go well.'],[0,'Your intake','Unless your intake is now a belt.'],[0,'Your elevator','It\'s a conveyor now. Congratulations.'],[0,'Frame perimeter','Technically. Only technically.'],[1,'Airport baggage claim','Perfect fit. Ideal application.'],[1,'Treadmills','Your programmers need the cardio.'],[1,'Tank treads','With enthusiasm and a few zip ties.'],[1,'Yoga mats','Non-slip. Obviously.']];
+$('comp').innerHTML=C.map(c=>`<div class="ct ${c[0]?'y':'n'}"><i>${c[0]?ck:xx}</i><div><b>${c[1]}</b><span>${c[2]}</span></div></div>`).join('');
+
+const F=[['Will it fit in my robot?','No. Next question.'],['Is it legal for competition?','We have chosen not to ask. Ignorance is a strategy.'],['Can I cut it down to 9 mm?','We don\'t talk about that here. Please leave.'],['How much does the Ultra weigh?','Enough. Plan your ballast accordingly.'],['Do you ship internationally?','Yes, by cargo ship. Each belt takes up most of a container.'],['What\'s your return policy?','If it skips, we\'ll send you a wider one.']];
+$('faqs').innerHTML=F.map((f,i)=>`<details${i===0?' open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+$('teams').innerHTML=['86'].map(n=>`<div class="team"><small>FRC Team</small><b>${n}</b><i></i></div>`).join('');
+
+/* ---------- width finder ---------- */
+const room=$('room');
+const drawFinder=()=>{const r=+room.value,rec=r<25?B[0]:r<50?B[1]:B[2],w=rec.w,ov=Math.max(0,w-r),sc=3,Wd=640,cx=Wd/2,gap=r*sc,bw=w*sc,pw=40,by=86,bh=64;
+ $('roomOut').textContent=r+' mm';$('recN').textContent=rec.n+' ('+w+' mm)';
+ $('recD').innerHTML=r===0?'<em>Fits? No.</em> You have no room. Bold of you to shop here anyway.':r>=100?`<em>Fits? Somehow, yes.</em> ${r-100} mm to spare. We've never seen this. Please send photos.`:`<em>Fits? No.</em> ${ov} mm of overhang. ${r<25?'Start sanding.':r<50?"You'll figure it out.":'The gearbox will adapt.'}`;
+ $('showRec').dataset.t=rec.id;
+ const L=cx-gap/2,R2=cx+gap/2,bl=cx-bw/2,br=cx+bw/2;
+ let s=`<svg viewBox="0 0 ${Wd} 240" role="img" aria-label="${r} millimetres of space with a ${w} millimetre belt drawn over it"><defs><pattern id="ft" width="9" height="10" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#1d1f22"/><rect width="4" height="10" fill="#33363b"/></pattern><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f5b000" fill-opacity=".25"/><rect width="4" height="8" fill="#f5b000" fill-opacity=".85"/></pattern></defs>`;
+ s+=`<rect x="${L-pw}" y="56" width="${pw}" height="108" rx="8" fill="#d9d9de"/><rect x="${R2}" y="56" width="${pw}" height="108" rx="8" fill="#d9d9de"/>`;
+ s+=`<g stroke="#8e8e93" stroke-width="1.5"><line x1="${L}" y1="34" x2="${R2}" y2="34"/><line x1="${L}" y1="27" x2="${L}" y2="41"/><line x1="${R2}" y1="27" x2="${R2}" y2="41"/></g><text x="${cx}" y="22" text-anchor="middle" font-size="14" font-family="Archivo, sans-serif" fill="#6e6e73">your room: ${r} mm</text>`;
+ s+=`<rect x="${bl}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="url(#ft)"/>`;
+ if(ov>0)s+=`<rect x="${bl}" y="${by}" width="${Math.max(0,L-bl)}" height="${bh}" fill="url(#hz)"/><rect x="${R2}" y="${by}" width="${Math.max(0,br-R2)}" height="${bh}" fill="url(#hz)"/>`;
+ s+=`<text x="${cx}" y="${by+bh/2+5}" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2" font-family="Archivo, sans-serif" fill="#f5b000">WIDEBELTS</text>`;
+ s+=`<g stroke="#111214" stroke-width="1.5"><line x1="${bl}" y1="${by+bh+26}" x2="${br}" y2="${by+bh+26}"/><line x1="${bl}" y1="${by+bh+19}" x2="${bl}" y2="${by+bh+33}"/><line x1="${br}" y1="${by+bh+19}" x2="${br}" y2="${by+bh+33}"/></g><text x="${cx}" y="${by+bh+52}" text-anchor="middle" font-size="14" font-weight="700" font-family="Archivo, sans-serif" fill="#111214">${rec.n}: ${w} mm${ov>0?' · overhang '+ov+' mm':''}</text></svg>`;
+ $('viz').innerHTML=s};
+room.addEventListener('input',drawFinder);drawFinder();
+$('showRec').addEventListener('click',e=>{const c=document.querySelector(`[data-card="${e.currentTarget.dataset.t}"]`);c.scrollIntoView({block:'center'});c.classList.add('hl');setTimeout(()=>c.classList.remove('hl'),2600)});
+
+/* ---------- carts that never quite work ---------- */
+const lines=[['Just missed it.','Someone checked out the last one 0.3 seconds before you.'],['So close.','It sold out while your click was loading.'],['Just missed it.','The last one went to a team with faster Wi-Fi.'],['Ah. Not this time.','Another team grabbed it mid-load. They looked very smug.'],['Just missed it.','That was the last one in the warehouse. The warehouse is a garage.'],['Gone.','A scout bought it just to stop you from having it.']];
+let li=0,tm;
+const toast=(a,b)=>{$('t1').textContent=a;$('t2').textContent=b;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),4200)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(!a||a.disabled)return;const id=a.dataset.add;a.disabled=true;a.classList.add('busy');a.textContent='Adding';
+ setTimeout(()=>{const s=document.querySelector(`[data-s="${id}"]`);s.textContent='Out of stock';s.classList.add('out')},550);
+ setTimeout(()=>{a.classList.remove('busy');a.textContent='Sold Out';const l=lines[li++%lines.length];toast(l[0],l[1])},1150)});
+
+const sb=$('skinBtn'),m=$('modal');
+const close=()=>{m.classList.remove('on');sb.focus()};
+sb.addEventListener('click',()=>{if(sb.classList.contains('ok')||sb.classList.contains('busy'))return;sb.classList.add('busy');sb.textContent='Adding';setTimeout(()=>{sb.classList.remove('busy');sb.textContent='Add to Cart';m.classList.add('on');$('take').focus()},1000)});
+$('take').addEventListener('click',()=>{close();sb.classList.add('ok');sb.textContent='Waiting for you in the pit';$('skinPr').innerHTML='<b>Free</b><s>$4.99</s><em>We insist</em>'});
+$('upg').addEventListener('click',()=>{close();$('lineup').scrollIntoView()});
+m.addEventListener('click',e=>{if(e.target===m)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))close()});
+const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>40),{passive:true});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
